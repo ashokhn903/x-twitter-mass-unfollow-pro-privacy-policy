@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — X (Twitter) Mass Unfollow Pro</title>
+<meta name="description" content="Privacy policy for the X (Twitter) Mass Unfollow Pro Chrome extension.">
+<style>
+  :root {
+    --ink: #17142E; --ink2: #4A4766; --ink3: #7C7A96;
+    --bg: #F7F6FC; --card: #FFFFFF; --line: #E7E4F3;
+    --vio: #7C3AED; --vio2: #A78BFA; --mint: #0FB5A0; --mint2: #5EEAD4;
+    --soft: #F1ECFF; --mintsoft: #E3FBF6;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--vio); }
+
+  /* Header band */
+  .band { position: relative; overflow: hidden; color: #fff; padding: 56px 24px 92px;
+    background: radial-gradient(700px 400px at 0% 0%, rgba(167,139,250,.55), transparent 60%),
+                radial-gradient(600px 380px at 100% 100%, rgba(45,212,191,.45), transparent 60%),
+                linear-gradient(135deg, #1B1340, #101A35 60%, #0B2A2C); }
+  .band::after { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 40px 40px; mask-image: radial-gradient(circle at 30% 30%, #000, transparent 70%); }
+  .band-in { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 30px; font-size: 13px; font-weight: 700;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint2); box-shadow: 0 0 0 4px rgba(94,234,212,.2); }
+  h1 { margin: 18px 0 8px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -1px; font-weight: 850; }
+  h1 span { background: linear-gradient(90deg, #DDD6FE, var(--mint2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: rgba(255,255,255,.78); }
+  .meta b { color: #fff; }
+
+  /* Layout */
+  .wrap { max-width: 1080px; margin: -58px auto 0; padding: 0 24px 64px; display: grid; grid-template-columns: 260px 1fr; gap: 28px; position: relative; z-index: 2; }
+  nav.side { position: sticky; top: 20px; align-self: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; box-shadow: 0 18px 40px -26px rgba(40,20,90,.35); }
+  nav.side .nt { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); padding: 4px 10px 10px; }
+  nav.side a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 11px; text-decoration: none; color: var(--ink2); font-size: 14px; font-weight: 600; transition: background .2s, color .2s; }
+  nav.side a em { font-style: normal; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; font-size: 12px; font-weight: 800; background: var(--soft); color: var(--vio); flex: none; transition: .2s; }
+  nav.side a:hover { background: var(--bg); color: var(--ink); }
+  nav.side a.on { background: linear-gradient(90deg, var(--soft), transparent); color: var(--ink); }
+  nav.side a.on em { background: linear-gradient(135deg, var(--vio), var(--mint)); color: #fff; }
+
+  main { min-width: 0; }
+  .glance { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: 0 18px 40px -26px rgba(40,20,90,.35); margin-bottom: 22px; }
+  .glance h2 { margin: 0 0 14px; font-size: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tile { display: flex; gap: 12px; padding: 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  .tile .ti { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; flex: none; }
+  .tile .ti svg { width: 19px; height: 19px; }
+  .tile b { display: block; font-size: 14.5px; } .tile small { color: var(--ink2); font-size: 13px; line-height: 1.45; display: block; }
+  .g1 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); } .g2 { background: linear-gradient(135deg, #14B8A6, #0F766E); }
+  .g3 { background: linear-gradient(135deg, #F59E0B, #B45309); } .g4 { background: linear-gradient(135deg, #F43F5E, #BE123C); }
+
+  section { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; margin-bottom: 16px; }
+  section h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 20px; letter-spacing: -.2px; }
+  section h2 .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-size: 15px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--vio), var(--mint)); flex: none; }
+  section p { margin: 0 0 10px; color: var(--ink2); }
+  section ul { margin: 6px 0 4px; padding: 0; list-style: none; }
+  section li { position: relative; padding: 5px 0 5px 26px; color: var(--ink2); }
+  section li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 9px; height: 9px; border-radius: 3px; background: linear-gradient(135deg, var(--vio2), var(--mint2)); }
+  section li b { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); background: var(--bg); }
+  td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  td { color: var(--ink2); }
+  .note { display: flex; gap: 12px; padding: 13px 15px; border-radius: 13px; background: var(--mintsoft); color: #0B5B52; font-size: 14px; margin-top: 8px; }
+  .never { background: #FFF1F3; color: #9F1239; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+  .mail { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; font-weight: 700; text-decoration: none; color: #fff;
+    background: linear-gradient(135deg, var(--vio), #5B21B6); box-shadow: 0 12px 24px -12px rgba(124,58,237,.9); }
+  .mail svg { width: 18px; height: 18px; }
+  .addr { font-weight: 700; color: var(--ink); }
+  footer { text-align: center; color: var(--ink3); font-size: 13px; padding: 10px 0 36px; }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; margin-top: -54px; }
+    nav.side { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 8px; border-radius: 14px; scrollbar-width: none; }
+    nav.side::-webkit-scrollbar { display: none; }
+    nav.side .nt { display: none; }
+    nav.side a { white-space: nowrap; padding: 7px 10px; font-size: 13px; }
+    .tiles { grid-template-columns: 1fr; }
+    section { padding: 20px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band-in">
+    <span class="eyebrow"><i></i>Chrome extension · Privacy policy</span>
+    <h1>X (Twitter) Mass Unfollow Pro <span>Privacy Policy</span></h1>
+    <div class="meta">
+      <span><b>Effective:</b> November 27, 2026</span>
+      <span><b>Last updated:</b> November 27, 2026</span>
+      <span><b>Applies to:</b> version 1.5.0 and later</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="side" id="toc">
+    <div class="nt">On this page</div>
+    <a href="#overview"><em>1</em>Overview</a>
+    <a href="#data"><em>2</em>Information handled</a>
+    <a href="#use"><em>3</em>How it is used</a>
+    <a href="#storage"><em>4</em>Where it is stored</a>
+    <a href="#sharing"><em>5</em>What is sent, and where</a>
+    <a href="#never"><em>6</em>What we never do</a>
+    <a href="#permissions"><em>7</em>Permissions</a>
+    <a href="#control"><em>8</em>Your control &amp; deletion</a>
+    <a href="#security"><em>9</em>Security</a>
+    <a href="#children"><em>10</em>Children</a>
+    <a href="#changes"><em>11</em>Changes</a>
+    <a href="#contact"><em>12</em>Contact</a>
+  </nav>
+
+  <main>
+    <div class="glance">
+      <h2>At a glance</h2>
+      <div class="tiles">
+        <div class="tile"><span class="ti g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/></svg></span><div><b>Stays in your browser</b><small>Your list, selections, keep list and history are saved only on your device.</small></div></div>
+        <div class="tile"><span class="ti g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8.5"/></svg></span><div><b>No servers of our own</b><small>We run no backend and keep no database of users.</small></div></div>
+        <div class="tile"><span class="ti g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><div><b>Licence check only</b><small>If you activate a key, only that key is checked with Gumroad.</small></div></div>
+        <div class="tile"><span class="ti g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><div><b>No tracking, no ads</b><small>No analytics, no selling of data, no advertising of any kind.</small></div></div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <h2><span class="n">1</span>Overview</h2>
+      <p>X (Twitter) Mass Unfollow Pro (“the extension”, “we”, “us”) is a Chrome extension that helps you manage the accounts you follow on X (Twitter): view your following list, find accounts that do not follow you back, select accounts and unfollow them in bulk.</p>
+      <p>This policy explains what information the extension handles, why, where it is kept and the choices you have. The extension is an independent tool and is not affiliated with X Corp.</p>
+    </section>
+
+    <section id="data">
+      <h2><span class="n">2</span>Information the extension handles</h2>
+      <ul>
+        <li><b>Your following list</b> — the public profile details of accounts you follow (name, handle, profile picture link, follower and post counts, join date, whether they follow you back), read from the X website you are logged in to.</li>
+        <li><b>Your choices and settings</b> — selected accounts, your keep list, speed and limit settings, theme and view preferences.</li>
+        <li><b>Activity in the extension</b> — your unfollow history, daily count, the progress of a running task and the number of free unfollows used.</li>
+        <li><b>Licence details</b> — if you activate a licence key: the key, the purchase email returned by Gumroad and the time it was last verified.</li>
+        <li><b>Bug reports</b> — only if you send one: the message you type, your email if you choose to add it, and (if the switch is on) basic technical details such as extension version, browser version and current mode.</li>
+      </ul>
+      <p>The extension does not collect your password, private messages, payment details, browsing history or location.</p>
+    </section>
+
+    <section id="use">
+      <h2><span class="n">3</span>How the information is used</h2>
+      <ul>
+        <li>To show your following list, counts and filters inside the extension.</li>
+        <li>To unfollow the accounts <b>you</b> select, using your existing logged-in session on the X website.</li>
+        <li>To remember your settings and keep list, and to let tasks continue after the popup is closed.</li>
+        <li>To verify your licence key and keep it active.</li>
+        <li>To read and answer bug reports you send, and to fix problems in future updates.</li>
+      </ul>
+      <p>Information is used only for these purposes, which are all part of the extension’s single purpose.</p>
+    </section>
+
+    <section id="storage">
+      <h2><span class="n">4</span>Where the information is stored</h2>
+      <table>
+        <tr><th>What</th><th>Where</th></tr>
+        <tr><td>Following list, settings, keep list, history</td><td>Chrome’s local extension storage on your device.</td></tr>
+        <tr><td>Free-unfollow counter</td><td>Local extension storage, Chrome sync storage (if Chrome sync is on) and the X website’s local storage in your browser — so the free allowance is counted fairly.</td></tr>
+        <tr><td>Licence record</td><td>Local extension storage on your device.</td></tr>
+        <tr><td>Bug reports you send</td><td>The developer’s email inbox.</td></tr>
+      </table>
+      <div class="note">Nothing from your following list is uploaded to us. We do not have a copy of your data.</div>
+    </section>
+
+    <section id="sharing">
+      <h2><span class="n">5</span>What is sent, and where</h2>
+      <ul>
+        <li><b>X (Twitter)</b> — the extension talks to the X website, as you, to load your following list and to unfollow accounts you chose. This is the same as you doing it by hand. X’s own privacy policy applies to your use of their site.</li>
+        <li><b>Gumroad</b> — when you activate a licence key, and about once a day afterwards, the key and product ID are sent to Gumroad’s licence API (api.gumroad.com) to confirm the purchase is valid. Gumroad’s privacy policy applies to your purchase.</li>
+        <li><b>FormSubmit</b> — when you press “Send report”, your bug report is delivered to the developer’s email through formsubmit.co. Nothing is sent unless you press Send.</li>
+      </ul>
+      <p>No other information leaves your browser.</p>
+    </section>
+
+    <section id="never">
+      <h2><span class="n">6</span>What we never do</h2>
+      <div class="note never">We never sell, rent or trade your data; never use it for advertising, profiling or credit decisions; never share it with data brokers; and never run analytics or tracking scripts. We never post, message or follow on your behalf without your action.</div>
+    </section>
+
+    <section id="permissions">
+      <h2><span class="n">7</span>Permissions and why they are needed</h2>
+      <table>
+        <tr><th>Permission</th><th>Why</th></tr>
+        <tr><td>storage, unlimitedStorage</td><td>Save your list, settings and history on your device; large lists need more than the default space.</td></tr>
+        <tr><td>tabs</td><td>Find your open X tab, open the Following page and refresh that tab after an update.</td></tr>
+        <tr><td>scripting</td><td>Connect to an X tab that was open before the extension was installed, without asking you to refresh. Only the extension’s own packaged code is used.</td></tr>
+        <tr><td>x.com, twitter.com</td><td>Read your following list and unfollow the accounts you choose; show checkboxes on your Following page.</td></tr>
+        <tr><td>api.gumroad.com</td><td>Verify your licence key.</td></tr>
+      </table>
+    </section>
+
+    <section id="control">
+      <h2><span class="n">8</span>Your control and deletion</h2>
+      <ul>
+        <li>Clear the loaded list or your history any time in <b>Settings → Data &amp; backup</b> and <b>Settings → History</b>.</li>
+        <li>Remove your licence from the browser in <b>Settings → About</b>.</li>
+        <li>Uninstalling the extension deletes its local storage from your browser.</li>
+        <li>To have a bug report you sent deleted, email us and we will remove it.</li>
+      </ul>
+      <p>Data stays on your device until you delete it or uninstall the extension. Bug-report emails are kept only as long as needed to resolve the issue.</p>
+    </section>
+
+    <section id="security">
+      <h2><span class="n">9</span>Security</h2>
+      <p>All extension code is packaged in the extension and reviewed by the Chrome Web Store; no remote code is loaded. Network requests use HTTPS. Because your data stays in your own browser, its safety also depends on the security of your device and Chrome profile.</p>
+    </section>
+
+    <section id="children">
+      <h2><span class="n">10</span>Children</h2>
+      <p>The extension is not directed to children under 13 and does not knowingly collect information from them.</p>
+    </section>
+
+    <section id="changes">
+      <h2><span class="n">11</span>Changes to this policy</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new “Last updated” date. Important changes will also be mentioned in the extension’s update notes.</p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="n">12</span>Contact</h2>
+      <p>Questions about privacy, or a request to delete a bug report? Get in touch:</p>
+      <div class="contact">
+        <a class="mail" href="mailto:ashokhn903@gmail.com?subject=Mass%20Unfollow%20Pro%20%E2%80%94%20Privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>Email us</a>
+        <span class="addr">ashokhn903@gmail.com</span>
+      </div>
+      <p style="margin-top:12px">You can also use <b>Settings → Report a bug</b> inside the extension.</p>
+    </section>
+  </main>
+</div>
+
+<footer>X (Twitter) Mass Unfollow Pro · Privacy Policy</footer>
+
+<script>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('#toc a'));
+    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    function mark(id) {
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[id]; if (!a) return;
+      a.classList.add('on');
+      if (window.innerWidth <= 860) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+    links.forEach(function (a) { a.addEventListener('click', function () { mark(a.getAttribute('href').slice(1)); }); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+    }
+    mark('overview');
+  })();
+</script>
+</body>
+</html>
